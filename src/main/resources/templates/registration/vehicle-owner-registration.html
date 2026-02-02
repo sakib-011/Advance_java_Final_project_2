@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Vehicle Owner | Smart Vehicle Services</title>
+    <link rel="stylesheet" href="/css/registration/vehicle-owner-registration.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Background Effects -->
+<div class="bg-wrapper">
+    <div class="mesh-gradient"></div>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="registration-container">
+    <!-- Header -->
+    <header class="reg-header">
+        <div class="logo">
+            <svg class="logo-svg" viewBox="0 0 50 50" fill="none">
+                <circle cx="25" cy="25" r="20" stroke="currentColor" stroke-width="2"/>
+                <path d="M15 25h20M25 15v20" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span class="logo-text">SMART VEHICLE</span>
+        </div>
+        <a href="/login" class="back-to-login">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back to Login
+        </a>
+    </header>
+
+    <!-- Registration Card -->
+    <div class="reg-card">
+        <!-- Progress Indicator -->
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Account Info</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Personal Details</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Vehicle Info</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Verification</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <form id="registrationForm" class="multi-step-form" th:object="${vehicleOwnerDto}" method="post" th:action="@{/registration/vehicle-owner}">
+
+                <!-- Step 1: Account Information -->
+                <div class="form-step active" data-step="1">
+                    <div class="step-header">
+                        <h2 class="step-title">Create Your Account</h2>
+                        <p class="step-subtitle">Let's start with your basic information</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Email Address *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="email"  class="form-input" placeholder="your.email@example.com" th:field="*{email}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Phone Number *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="tel" class="form-input" id="phoneNumber" placeholder="+880 1XXX-XXXXXX" th:field="*{phoneNumber}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Password *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="password" class="form-input" id="password" placeholder="Min. 8 characters" th:field="*{password}" required>
+                                <button type="button" class="toggle-pass">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" th:field="*{confirmPassword}" stroke-width="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="password" class="form-input" id="confirmPassword" placeholder="Repeat password" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Personal Details -->
+                <div class="form-step" data-step="2">
+                    <div class="step-header">
+                        <h2 class="step-title">Personal Information</h2>
+                        <p class="step-subtitle">Tell us more about yourself</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">First Name *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" class="form-input" placeholder="Enter first name" th:field="*{firstName}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Last Name *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" class="form-input" placeholder="Enter last name" th:field="*{lastName}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="date" class="form-input" th:field="*{dateOfBirth}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Gender *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <select class="form-input" th:field="*{gender}" required>
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                    <option value="prefer-not">Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Address *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" class="form-input" th:field="*{address}" placeholder="Enter your address" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">City *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" class="form-input" th:field="*{city}" placeholder="Enter city" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Postal Code *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" class="form-input" th:field="*{postCode}" placeholder="e.g., 1200" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Vehicle Information -->
+                <div class="form-step" data-step="3">
+                    <div class="step-header">
+                        <h2 class="step-title">Add Your Vehicle</h2>
+                        <p class="step-subtitle">Register your first vehicle (you can add more later)</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Vehicle Registration Number *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" class="form-input" placeholder="e.g., DHK-GA-11-1234" th:field="*{vehicleRegistrationNumber}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Vehicle Brand *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <select class="form-input" id="vehicleBrand" th:field="*{vehicleBrand}" required>
+                                    <option value="">Select brand</option>
+                                    <option value="toyota">Toyota</option>
+                                    <option value="honda">Honda</option>
+                                    <option value="nissan">Nissan</option>
+                                    <option value="mitsubishi">Mitsubishi</option>
+                                    <option value="suzuki">Suzuki</option>
+                                    <option value="hyundai">Hyundai</option>
+                                    <option value="bmw">BMW</option>
+                                    <option value="mercedes">Mercedes-Benz</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Model *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M16 8h6M16 12h6M16 16h6" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" class="form-input" placeholder="e.g., Corolla" th:field="*{vehicleModel}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Year of Manufacture *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <select class="form-input" th:field="*{manufacturedYear}" required>
+                                    <option value="">Select year</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2015">2015</option>
+                                    <option value="older">2014 or Older</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Engine Type *</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <select class="form-input" th:field="*{engineType}" required>
+                                    <option value="">Select type</option>
+                                    <option value="petrol">Petrol</option>
+                                    <option value="diesel">Diesel</option>
+                                    <option value="hybrid">Hybrid</option>
+                                    <option value="electric">Electric</option>
+                                    <option value="cng">CNG</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Vehicle Color</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" class="form-input" th:field="*{vehicleColor}" placeholder="e.g., White">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Current Mileage (km)</label>
+                            <div class="input-container">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="number" class="form-input" th:field="*{currentMillage}" placeholder="e.g., 50000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skip-option">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox">
+                            <span class="checkbox-mark"></span>
+                            <span class="checkbox-label">I'll add vehicle details later</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 4: Verification & Terms -->
+                <div class="form-step" data-step="4">
+                    <div class="step-header">
+                        <h2 class="step-title">Almost Done!</h2>
+                        <p class="step-subtitle">Review and verify your information</p>
+                    </div>
+
+                    <div class="verification-section">
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <h3>Account Information</h3>
+                            </div>
+                            <div class="info-content">
+                                <p><strong>Email:</strong> <span id="reviewEmail">-</span></p>
+                                <p><strong>Phone:</strong> <span id="reviewPhone">-</span></p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <h3>Personal Details</h3>
+                            </div>
+                            <div class="info-content">
+                                <p><strong>Name:</strong> <span id="reviewName">-</span></p>
+                                <p><strong>Address:</strong> <span id="reviewAddress">-</span></p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <h3>Vehicle Information</h3>
+                            </div>
+                            <div class="info-content">
+                                <p><strong>Registration:</strong> <span id="reviewVehicleReg">-</span></p>
+                                <p><strong>Model:</strong> <span id="reviewVehicleModel">-</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms-box">
+
+                        <div class="terms-item">
+                            <input type="checkbox"
+                                   id="termsAndPrivacy"
+                                   th:field="*{termsAndPrivacy}"
+                                   required />
+
+                            <label for="termsAndPrivacy">
+                                I accept the
+                                <a href="/terms-and-conditions" target="_blank">Terms & Conditions</a>
+                                and
+                                <a href="/privacy" target="_blank">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="terms-item">
+                            <input type="checkbox"
+                                   id="promotionalUpdate"
+                                   th:field="*{promotionalUpdate}" />
+
+                            <label for="promotionalUpdate">
+                                Receive promotional offers and updates
+                            </label>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        Previous
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn">
+                        Next
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Complete Registration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="reg-footer">
+        <p>&copy; 2026 Smart Vehicle Services. All rights reserved.</p>
+    </footer>
+</div>
+
+<script src="/js/registration/vehicle-owner-registration.js"></script>
+</body>
+</html>

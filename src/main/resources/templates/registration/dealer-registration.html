@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Dealer Registration - Smart Vehicle Services</title>
+    <link rel="stylesheet" href="/css/registration/dealer-registration.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Animated Background -->
+<div class="background-animation">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+</div>
+
+<!-- Main Container -->
+<div class="main-container">
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <svg viewBox="0 0 60 60" fill="none" class="logo-icon">
+                <path d="M30 5L50 17.5V42.5L30 55L10 42.5V17.5L30 5Z" stroke="currentColor" stroke-width="2.5"/>
+                <circle cx="30" cy="30" r="10" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+            <span class="logo-text">SMART VEHICLE</span>
+        </div>
+        <a href="/login" class="back-btn">
+            <span>Already registered?</span>
+            <strong>Sign In</strong>
+        </a>
+    </header>
+
+    <!-- Registration Content -->
+    <div class="registration-wrapper">
+        <!-- Left Side - Info -->
+        <div class="info-section">
+            <div class="info-content">
+                <div class="info-badge">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="1" y="3" width="15" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16 8h6M16 12h6M16 16h6" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Car Dealer Registration
+                </div>
+                <h1 class="info-title">Expand Your Dealership Online</h1>
+                <p class="info-description">Join our platform to reach more customers, manage your inventory digitally, and grow your car sales business with powerful tools.</p>
+
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M3 3h18v18H3z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M9 9h6v6H9z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Virtual Showroom</h3>
+                            <p>Display unlimited vehicles online 24/7</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Lead Management</h3>
+                            <p>Track inquiries and convert more sales</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Inventory Management</h3>
+                            <p>Easy-to-use tools for stock control</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Sales Analytics</h3>
+                            <p>Track performance and insights</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">Active Dealers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">10K+</div>
+                        <div class="stat-label">Vehicles Listed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="form-section">
+            <div class="form-container">
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Business Info</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Contact & Location</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Account & Documents</div>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <form class="registration-form" id="dealerRegistrationForm">
+                    <!-- Step 1: Business Information -->
+                    <div class="form-step active" data-step="1">
+                        <h2 class="form-title">Business Information</h2>
+                        <p class="form-subtitle">Tell us about your dealership</p>
+
+                        <div class="form-group">
+                            <label for="businessName">Dealership Name *</label>
+                            <input type="text" id="businessName" name="businessName" placeholder="e.g., Premium Auto Sales" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dealershipType">Dealership Type *</label>
+                            <select id="dealershipType" name="dealershipType" required>
+                                <option value="">Select type</option>
+                                <option value="new-cars">New Cars Only</option>
+                                <option value="used-cars">Used Cars Only</option>
+                                <option value="both">Both New & Used Cars</option>
+                                <option value="luxury">Luxury/Premium Cars</option>
+                                <option value="commercial">Commercial Vehicles</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="businessRegNumber">Business Registration Number *</label>
+                                <input type="text" id="businessRegNumber" name="businessRegNumber" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="taxId">Tax ID / VAT Number *</label>
+                                <input type="text" id="taxId" name="taxId" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="yearEstablished">Year Established *</label>
+                            <input type="number" id="yearEstablished" name="yearEstablished" min="1900" max="2026" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="brands">Brands You Deal With *</label>
+                            <div class="multi-select-tags" id="brandsContainer">
+                                <input type="text" id="brands" placeholder="Type brand name and press Enter">
+                            </div>
+                            <small class="field-hint">Enter car brands you sell (e.g., Toyota, Honda, BMW)</small>
+                            <div class="tags-display" id="brandsDisplay"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inventorySize">Current Inventory Size *</label>
+                            <select id="inventorySize" name="inventorySize" required>
+                                <option value="">Select range</option>
+                                <option value="1-10">1-10 vehicles</option>
+                                <option value="11-25">11-25 vehicles</option>
+                                <option value="26-50">26-50 vehicles</option>
+                                <option value="51-100">51-100 vehicles</option>
+                                <option value="100+">100+ vehicles</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Business Description *</label>
+                            <textarea id="description" name="description" rows="4" placeholder="Brief description of your dealership and services" required></textarea>
+                            <small class="field-hint">This will be visible to potential customers</small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-next" onclick="nextStep()">
+                                Continue
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Contact & Location -->
+                    <div class="form-step" data-step="2">
+                        <h2 class="form-title">Contact & Location Details</h2>
+                        <p class="form-subtitle">How can customers reach you?</p>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ownerFirstName">Owner/Manager First Name *</label>
+                                <input type="text" id="ownerFirstName" name="ownerFirstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ownerLastName">Owner/Manager Last Name *</label>
+                                <input type="text" id="ownerLastName" name="ownerLastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessPhone">Business Phone Number *</label>
+                            <input type="tel" id="businessPhone" name="businessPhone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessEmail">Business Email *</label>
+                            <input type="email" id="businessEmail" name="businessEmail" required>
+                            <small class="field-hint">Primary contact email for your dealership</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="website">Website (Optional)</label>
+                            <input type="url" id="website" name="website" placeholder="https://www.yourwebsite.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Dealership Address *</label>
+                            <textarea id="address" name="address" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State/Division *</label>
+                                <input type="text" id="state" name="state" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="zipCode">ZIP Code *</label>
+                                <input type="text" id="zipCode" name="zipCode" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <input type="text" id="country" name="country" value="Bangladesh" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Business Hours *</label>
+                            <div class="business-hours">
+                                <div class="hours-row">
+                                    <span class="day-label">Weekdays:</span>
+                                    <input type="time" id="weekdayOpen" name="weekdayOpen" required>
+                                    <span>to</span>
+                                    <input type="time" id="weekdayClose" name="weekdayClose" required>
+                                </div>
+                                <div class="hours-row">
+                                    <span class="day-label">Weekends:</span>
+                                    <input type="time" id="weekendOpen" name="weekendOpen" required>
+                                    <span>to</span>
+                                    <input type="time" id="weekendClose" name="weekendClose" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                Back
+                            </button>
+                            <button type="button" class="btn btn-next" onclick="nextStep()">
+                                Continue
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Account & Documents -->
+                    <div class="form-step" data-step="3">
+                        <h2 class="form-title">Account Setup & Documents</h2>
+                        <p class="form-subtitle">Create your login and upload required documents</p>
+
+                        <div class="account-section">
+                            <h3>Account Credentials</h3>
+
+                            <div class="form-group">
+                                <label for="email">Account Email *</label>
+                                <input type="email" id="email" name="email" required>
+                                <small class="field-hint">This will be your login username</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Password *</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="password" name="password" required>
+                                    <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                                        <svg class="eye-icon" viewBox="0 0 24 24" fill="none">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <small class="field-hint">Minimum 8 characters with uppercase, lowercase, and number</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password *</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                    <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                        <svg class="eye-icon" viewBox="0 0 24 24" fill="none">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="documents-section">
+                            <h3>Required Documents</h3>
+                            <p class="section-subtitle">Upload clear copies of the following documents</p>
+
+                            <div class="upload-group">
+                                <label>Business License/Trade License *</label>
+                                <div class="upload-box">
+                                    <input type="file" id="businessLicense" accept="image/*,.pdf" required>
+                                    <div class="upload-placeholder">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        <span>Click to upload or drag and drop</span>
+                                        <small>PNG, JPG or PDF (max. 10MB)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upload-group">
+                                <label>Tax Registration Certificate *</label>
+                                <div class="upload-box">
+                                    <input type="file" id="taxCertificate" accept="image/*,.pdf" required>
+                                    <div class="upload-placeholder">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        <span>Click to upload or drag and drop</span>
+                                        <small>PNG, JPG or PDF (max. 10MB)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upload-group">
+                                <label>Dealer License/Authorization *</label>
+                                <div class="upload-box">
+                                    <input type="file" id="dealerLicense" accept="image/*,.pdf" required>
+                                    <div class="upload-placeholder">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        <span>Click to upload or drag and drop</span>
+                                        <small>PNG, JPG or PDF (max. 10MB)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upload-group">
+                                <label>Showroom/Office Photos *</label>
+                                <div class="upload-box multi-upload">
+                                    <input type="file" id="showroomPhotos" accept="image/*" multiple required>
+                                    <div class="upload-placeholder">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        <span>Upload 3-5 photos of your dealership</span>
+                                        <small>PNG or JPG (max. 5MB each)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upload-group">
+                                <label>Owner ID Proof *</label>
+                                <div class="upload-box">
+                                    <input type="file" id="ownerId" accept="image/*,.pdf" required>
+                                    <div class="upload-placeholder">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        <span>National ID, Passport, or Driving License</span>
+                                        <small>PNG, JPG or PDF (max. 5MB)</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                I agree to the <a href="/terms-&-condidition" target="_blank">Terms & Conditions</a> and <a href="/privacy" target="_blank">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="accuracy" name="accuracy" required>
+                            <label for="accuracy">
+                                I confirm that all information and documents provided are authentic and accurate
+                            </label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="commission" name="commission" required>
+                            <label for="commission">
+                                I understand and agree to the platform commission structure
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                Back
+                            </button>
+                            <button type="submit" class="btn btn-submit">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                Submit Application
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Form Footer -->
+                <div class="form-footer">
+                    <p>Already have an account? <a href="/login">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/registration/dealer-registration.js"></script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Registration - Smart Vehicle Services</title>
+    <link rel="stylesheet" href="/css/registration/organization-registration.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Background -->
+<div class="bg-container">
+    <div class="animated-bg"></div>
+    <div class="grid-lines"></div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="5" y="5" width="30" height="30" rx="4" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15 20h10M20 15v10" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <div>
+                    <h1>SMART VEHICLE</h1>
+                    <span>Enterprise Solutions</span>
+                </div>
+            </div>
+        </div>
+        <a href="/login" class="back-link">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Back to Login
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sidebar Info -->
+        <aside class="sidebar">
+            <div class="info-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Enterprise Account</h3>
+                <p>Manage your entire fleet, team members, and expenses from one centralized dashboard.</p>
+            </div>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h4>Fleet Management</h4>
+                        <p>Track all vehicles in one place</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h4>Budget Control</h4>
+                        <p>Set limits and track expenses</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h4>Team Management</h4>
+                        <p>Add drivers and assign permissions</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h4>Detailed Reports</h4>
+                        <p>Analytics and expense tracking</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <p>Need help? <a href="#">Contact Support</a></p>
+            </div>
+        </aside>
+
+        <!-- Registration Form -->
+        <div class="form-section">
+            <!-- Progress Steps -->
+            <div class="progress-wrapper">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="steps-indicator">
+                    <div class="step active" data-step="1">
+                        <span class="step-num">1</span>
+                        <span class="step-text">Company Info</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <span class="step-num">2</span>
+                        <span class="step-text">Admin Details</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <span class="step-num">3</span>
+                        <span class="step-text">Fleet Size</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <span class="step-num">4</span>
+                        <span class="step-text">Verification</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="orgRegistrationForm" class="registration-form">
+
+                <!-- Step 1: Company Information -->
+                <div class="form-step active" data-step="1">
+                    <div class="step-header">
+                        <h2>Company Information</h2>
+                        <p>Tell us about your organization</p>
+                    </div>
+
+                    <div class="form-fields">
+                        <div class="field-group full">
+                            <label>Company Name *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="Enter company name" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Business Type *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <select required>
+                                    <option value="">Select business type</option>
+                                    <option value="corporate">Corporate</option>
+                                    <option value="logistics">Logistics & Transport</option>
+                                    <option value="delivery">Delivery Services</option>
+                                    <option value="rental">Car Rental</option>
+                                    <option value="government">Government Agency</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Registration Number *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="Business registration no." required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Company Email *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="email" placeholder="company@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Company Phone *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127 1.022.35 2.03.67 3a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.97.32 1.98.543 3 .67A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="tel" placeholder="+880 1XXX-XXXXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group full">
+                            <label>Company Address *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="Full address" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>City *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="City" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Postal Code *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="1200" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Admin Details -->
+                <div class="form-step" data-step="2">
+                    <div class="step-header">
+                        <h2>Administrator Details</h2>
+                        <p>Primary account holder information</p>
+                    </div>
+
+                    <div class="form-fields">
+                        <div class="field-group">
+                            <label>First Name *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="First name" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Last Name *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="Last name" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Job Title *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="e.g., Fleet Manager" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Department</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="text" placeholder="Department name">
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Mobile Number *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <input type="tel" placeholder="+880 1XXX-XXXXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Admin Email *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="email" placeholder="your.email@company.com" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Password *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="password" id="orgPassword" placeholder="Min. 8 characters" required>
+                                <button type="button" class="toggle-btn">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="strength-meter">
+                                <div class="strength-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Confirm Password *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="password" id="orgConfirmPassword" placeholder="Repeat password" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Fleet Size -->
+                <div class="form-step" data-step="3">
+                    <div class="step-header">
+                        <h2>Fleet Information</h2>
+                        <p>Tell us about your fleet size and requirements</p>
+                    </div>
+
+                    <div class="form-fields">
+                        <div class="field-group">
+                            <label>Number of Vehicles *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <select required>
+                                    <option value="">Select range</option>
+                                    <option value="5-10">5-10 vehicles</option>
+                                    <option value="11-25">11-25 vehicles</option>
+                                    <option value="26-50">26-50 vehicles</option>
+                                    <option value="51-100">51-100 vehicles</option>
+                                    <option value="100+">100+ vehicles</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Vehicle Types *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <select required>
+                                    <option value="">Select primary type</option>
+                                    <option value="sedan">Sedans</option>
+                                    <option value="suv">SUVs</option>
+                                    <option value="truck">Trucks</option>
+                                    <option value="van">Vans</option>
+                                    <option value="bus">Buses</option>
+                                    <option value="mixed">Mixed Fleet</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Number of Drivers *</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <input type="number" placeholder="Number of drivers" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Expected Monthly Service Budget</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <select>
+                                    <option value="">Optional</option>
+                                    <option value="50k">৳50,000 - ৳1,00,000</option>
+                                    <option value="100k">৳1,00,000 - ৳2,50,000</option>
+                                    <option value="250k">৳2,50,000 - ৳5,00,000</option>
+                                    <option value="500k">৳5,00,000+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group full">
+                            <label>Special Requirements</label>
+                            <div class="input-wrapper">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <textarea placeholder="Any specific needs or requirements..." rows="3"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="services-needed">
+                            <label class="section-label">Services Needed (Select all that apply)</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="maintenance">
+                                    <span class="checkbox-box"></span>
+                                    <span class="checkbox-label">Regular Maintenance</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="repairs">
+                                    <span class="checkbox-box"></span>
+                                    <span class="checkbox-label">Repairs</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="parts">
+                                    <span class="checkbox-box"></span>
+                                    <span class="checkbox-label">Parts Supply</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="roadside">
+                                    <span class="checkbox-box"></span>
+                                    <span class="checkbox-label">Roadside Assistance</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Verification -->
+                <div class="form-step" data-step="4">
+                    <div class="step-header">
+                        <h2>Review & Confirm</h2>
+                        <p>Please review your information before submitting</p>
+                    </div>
+
+                    <div class="review-section">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <h3>Company Information</h3>
+                            </div>
+                            <div class="review-content">
+                                <div class="review-item">
+                                    <span class="label">Company Name:</span>
+                                    <span class="value" id="reviewCompanyName">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Email:</span>
+                                    <span class="value" id="reviewCompanyEmail">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Address:</span>
+                                    <span class="value" id="reviewAddress">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <h3>Administrator</h3>
+                            </div>
+                            <div class="review-content">
+                                <div class="review-item">
+                                    <span class="label">Name:</span>
+                                    <span class="value" id="reviewAdminName">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Job Title:</span>
+                                    <span class="value" id="reviewJobTitle">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Email:</span>
+                                    <span class="value" id="reviewAdminEmail">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <h3>Fleet Details</h3>
+                            </div>
+                            <div class="review-content">
+                                <div class="review-item">
+                                    <span class="label">Vehicles:</span>
+                                    <span class="value" id="reviewVehicles">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Drivers:</span>
+                                    <span class="value" id="reviewDrivers">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms-section">
+                        <label class="checkbox-item large">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span class="checkbox-box"></span>
+                            <span class="checkbox-label">
+                                    I agree to the <a href="/terms-&-condidition" target="_blank">Terms & Conditions</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.
+                                    I confirm that all information provided is accurate.
+                                </span>
+                        </label>
+
+                        <label class="checkbox-item large">
+                            <input type="checkbox" id="agreeMarketing">
+                            <span class="checkbox-box"></span>
+                            <span class="checkbox-label">
+                                    Send me updates about new features and promotional offers
+                                </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-back" id="prevBtn" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Previous
+                    </button>
+                    <button type="button" class="btn btn-next" id="nextBtn">
+                        Next Step
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <button type="submit" class="btn btn-submit" id="submitBtn" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Create Organization Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="/js/registration/organization-registration.js"></script>
+</body>
+</html>

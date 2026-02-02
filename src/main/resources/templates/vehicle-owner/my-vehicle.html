@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Vehicles - Smart Vehicle Services</title>
+  <link rel="stylesheet" href="/css/root.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/vehicle-owner/my-vehicle.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Mobile Menu Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8c0 .1-.1.2-.1.3v5c0 .6.4 1 1 1h2"/>
+          <circle cx="7" cy="17" r="2"/>
+          <circle cx="17" cy="17" r="2"/>
+        </svg>
+      </div>
+      <span class="logo-text">AutoHub</span>
+    </div>
+    <button class="sidebar-close" id="closeSidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li class="nav-item">
+        <a th:href="@{/vehicle-owner/dashboard}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item active">
+        <a th:href="@{/vehicle-owner/my-vehicle}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8c0 .1-.1.2-.1.3v5c0 .6.4 1 1 1h2"/>
+            <circle cx="7" cy="17" r="2"/>
+            <circle cx="17" cy="17" r="2"/>
+          </svg>
+          <span>My Vehicles</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a  th:href="@{/vehicle-owner/service-booking-page}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Bookings</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a th:href="@{/vehicle-owner/under-construction}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Service History</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a th:href="@{/find/service-provider}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Find Providers</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a th:href="@{/vehicle-owner/under-construction}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span>Expenses</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a th:href="@{/vehicle-owner/under-construction}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span>Reminders</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a th:href="@{/vehicle-owner/under-construction}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <span>Documents</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-divider"></div>
+
+    <ul class="nav-list">
+      <li class="nav-item">
+        <a th:href="@{/vehicle-owner/under-construction}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a th:href="@{/help}" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Help & Support</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-profile">
+      <div class="user-avatar" th:text="${avatarName}">JA</div>
+      <div class="user-info">
+        <span class="user-name" th:text="${name}">John Anderson</span>
+        <span class="user-role">Vehicle Owner</span>
+      </div>
+      <form th:action="@{/logout}" method="post">
+      <button class="logout-btn" title="Logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+      </form>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <button class="menu-toggle" id="menuToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="page-title">
+        <h1>My Vehicles</h1>
+        <p>Manage all your registered vehicles</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="searchVehicles" placeholder="Search vehicles...">
+      </div>
+      <button class="icon-btn notification-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notification-badge">3</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <div class="page-content">
+    <!-- Page Actions -->
+    <div class="page-actions">
+      <div class="actions-left">
+        <div class="filter-group">
+          <select id="filterStatus" class="filter-select">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="maintenance">In Maintenance</option>
+          </select>
+          <select id="filterType" class="filter-select">
+            <option value="all">All Types</option>
+            <option value="car">Car</option>
+            <option value="motorcycle">Motorcycle</option>
+            <option value="truck">Truck</option>
+            <option value="suv">SUV</option>
+          </select>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" title="Grid View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </button>
+          <button class="view-btn" id="listViewBtn" title="List View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="actions-right">
+        <button class="btn btn-secondary" id="exportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export
+        </button>
+        <button class="btn btn-primary" id="addVehicleBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Vehicle
+        </button>
+      </div>
+    </div>
+
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h1 class="modal-title">Add New Vehicle</h1>
+          <button class="close-btn" id="closeModalBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <form th:action="@{/my-vehicle/add-new-car}" method="post" enctype="multipart/form-data" th:object="${carDto}" class="car-form" id="carForm">
+
+            <!-- Vehicle Registration Number -->
+            <div class="form-group">
+              <label for="registrationNumber">Vehicle Registration Number <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                <input
+                        type="text"
+                        id="registrationNumber"
+                        name="registrationNumber"
+                        placeholder="e.g., DHK-GA-11-1234"
+                        th:field="*{carRegistrationNumber}"
+                        required>
+              </div>
+            </div>
+
+            <!-- Vehicle Brand and Model -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="brand">Vehicle Brand <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <select id="brand" name="brand" th:field="*{carBrand}" required>
+                    <option value="">Select brand</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Suzuki">Suzuki</option>
+                    <option value="Nissan">Nissan</option>
+                    <option value="Mitsubishi">Mitsubishi</option>
+                    <option value="Hyundai">Hyundai</option>
+                    <option value="Kia">Kia</option>
+                    <option value="BMW">BMW</option>
+                    <option value="Mercedes-Benz">Mercedes-Benz</option>
+                    <option value="Audi">Audi</option>
+                    <option value="Ford">Ford</option>
+                    <option value="Chevrolet">Chevrolet</option>
+                    <option value="Volkswagen">Volkswagen</option>
+                    <option value="Mazda">Mazda</option>
+                    <option value="Tesla">Tesla</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="model">Model <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                  </svg>
+                  <input
+                          type="text"
+                          id="model"
+                          name="model"
+                          placeholder="e.g., Corolla"
+                          th:field="*{carModel}"
+                          required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Year of Manufacture and Engine Type -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="yearOfManufacture">Year of Manufacture <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <select id="yearOfManufacture" name="yearOfManufacture" th:field="*{manufacturingYear}" required>
+                    <option value="">Select year</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="2014">2014</option>
+                    <option value="2013">2013</option>
+                    <option value="2012">2012</option>
+                    <option value="2011">2011</option>
+                    <option value="2010">2010</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="engineType">Engine Type <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                  </svg>
+                  <select id="engineType" name="engineType" th:field="*{engineType}" required>
+                    <option value="">Select type</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="CNG">CNG</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vehicle Color -->
+            <div class="form-group">
+              <label for="color">Vehicle Color</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+                <input
+                        type="text"
+                        id="color"
+                        name="color"
+                        th:field="*{carColor}"
+                        placeholder="e.g., White">
+              </div>
+            </div>
+
+            <!-- Current Mileage -->
+            <div class="form-group">
+              <label for="currentMileage">Current Mileage (km)</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+                <input
+                        type="number"
+                        id="currentMileage"
+                        name="currentMileage"
+                        placeholder="e.g., 50000"
+                        th:field="*{currentMillage}"
+                        min="0">
+              </div>
+            </div>
+
+            <!-- Assign Driver (Optional) -->
+            <div class="form-group">
+              <label for="driverId">Assign Driver (Optional)</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <select id="driverId" th:field="*{driverId}" name="driverId">
+                  <option value="">Select driver</option>
+                  <option value="1">Sakib Shourov</option>
+                  <!-- Populate this with Thymeleaf -->
+                  <!--                                        <option th:each="driver : ${drivers}"-->
+                  <!--                                                th:value="${driver.id}"-->
+                  <!--                                                th:text="${driver.firstName + ' ' + driver.lastName}">-->
+                  <!--                                        </option>-->
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="dob">Last Date of Serive</label>
+              <input type="date" id="dob" name="dob" th:field="*{lastServiceDate}">
+            </div>
+
+            <!--Car Status -->
+            <div class="form-group">
+              <label for="carStatus">Car Status</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <select id="carStatus" th:field="*{serviceStatus}" name="carStatus">
+                  <option value="">Select Car Status</option>
+                  <option value="Good">Good</option>
+                  <option value="Service Due">Service Due</option>
+                  <!-- Populate this with Thymeleaf -->
+                  <!--                                        <option th:each="driver : ${drivers}"-->
+                  <!--                                                th:value="${driver.id}"-->
+                  <!--                                                th:text="${driver.firstName + ' ' + driver.lastName}">-->
+                  <!--                                        </option>-->
+                </select>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+              <button type="submit" class="btn btn-primary">Add Vehicle</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Summary -->
+    <div class="stats-summary">
+      <div class="stat-item">
+        <span class="stat-number" id="totalVehicles" th:text="${totalCars}" >0</span>
+        <span class="stat-text">Total Vehicles</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number active" id="activeVehicles" th:text="${activeCar}">0</span>
+        <span class="stat-text">Active</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number maintenance" id="maintenanceVehicles" th:text="${inactiveCar}">0</span>
+        <span class="stat-text">In Maintenance</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number inactive" id="inactiveVehicles" th:text="${inactiveCar}">0</span>
+        <span class="stat-text">Inactive</span>
+      </div>
+    </div>
+
+    <div class="vehicles-grid" id="vehiclesContainer">
+      <div th:each="car : ${cars}" class="vehicle-card">
+        <div class="vehicle-header">
+          <div class="vehicle-info">
+            <svg class="car-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M5 17h14v2H5v-2zm0-4h14v2H5v-2zm1-4h12l-2-4H8l-2 4z"/>
+            </svg>
+            <div>
+              <h3 class="vehicle-name" th:text="${car.carBrand}">Toyota Camry</h3>
+              <p class="vehicle-details" th:text="${car.carRegistrationNumber + ' • ' + car.manufacturingYear}">ABC-1234 • 2022</p>
+            </div>
+          </div>
+          <span class="status-badge"
+                th:classappend="${car.serviceStatus == 'Good' ? 'status-good' : 'status-due'}"
+                th:text="${car.serviceStatus}">Good</span>
+        </div>
+
+        <div class="vehicle-stats">
+          <div class="stat">
+            <span class="stat-label">MILEAGE</span>
+            <span class="stat-value" th:text="${#numbers.formatInteger(car.currentMillage, 0, 'COMMA') + ' km'}">45,230 km</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">LAST SERVICE</span>
+            <span class="stat-value" th:text="${car.lastService}">Jan 15, 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8c0 .1-.1.2-.1.3v5c0 .6.4 1 1 1h2"/>
+          <circle cx="7" cy="17" r="2"/>
+          <circle cx="17" cy="17" r="2"/>
+        </svg>
+      </div>
+      <h3>No vehicles found</h3>
+      <p>Start by adding your first vehicle to manage</p>
+      <button class="btn btn-primary" id="first-vehicle-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add Your First Vehicle
+      </button>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination">
+      <button class="pagination-btn" id="prevPage" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Previous
+      </button>
+      <div class="pagination-info">
+        <span id="pageInfo">Page 1 of 1</span>
+      </div>
+      <button class="pagination-btn" id="nextPage" disabled>
+        Next
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- Add/Edit Vehicle Modal -->
+<div class="modal-overlay" id="vehicleModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Add New Vehicle</h2>
+      <button class="modal-close" id="closeModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <form id="vehicleForm" class="modal-body">
+      <input type="hidden" id="vehicleId">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vehicleName">Vehicle Name *</label>
+          <input type="text" id="vehicleName" name="name" required placeholder="e.g., My Honda Civic">
+        </div>
+        <div class="form-group">
+          <label for="vehicleType">Vehicle Type *</label>
+          <select id="vehicleType" name="type" required>
+            <option value="">Select Type</option>
+            <option value="car">Car</option>
+            <option value="motorcycle">Motorcycle</option>
+            <option value="truck">Truck</option>
+            <option value="suv">SUV</option>
+            <option value="van">Van</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vehicleMake">Make *</label>
+          <input type="text" id="vehicleMake" name="make" required placeholder="e.g., Honda">
+        </div>
+        <div class="form-group">
+          <label for="vehicleModel">Model *</label>
+          <input type="text" id="vehicleModel" name="model" required placeholder="e.g., Civic">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vehicleYear">Year *</label>
+          <input type="number" id="vehicleYear" name="year" required min="1900" max="2030" placeholder="e.g., 2022">
+        </div>
+        <div class="form-group">
+          <label for="vehicleColor">Color</label>
+          <input type="text" id="vehicleColor" name="color" placeholder="e.g., Silver">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vehiclePlate">License Plate *</label>
+          <input type="text" id="vehiclePlate" name="plate" required placeholder="e.g., ABC-1234">
+        </div>
+        <div class="form-group">
+          <label for="vehicleVin">VIN Number</label>
+          <input type="text" id="vehicleVin" name="vin" placeholder="17-character VIN">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vehicleMileage">Current Mileage (km)</label>
+          <input type="number" id="vehicleMileage" name="mileage" min="0" placeholder="e.g., 45000">
+        </div>
+        <div class="form-group">
+          <label for="vehicleFuel">Fuel Type</label>
+          <select id="vehicleFuel" name="fuelType">
+            <option value="">Select Fuel Type</option>
+            <option value="petrol">Petrol</option>
+            <option value="diesel">Diesel</option>
+            <option value="electric">Electric</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="cng">CNG</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vehicleInsurance">Insurance Expiry</label>
+          <input type="date" id="vehicleInsurance" name="insuranceExpiry">
+        </div>
+        <div class="form-group">
+          <label for="vehicleRegistration">Registration Expiry</label>
+          <input type="date" id="vehicleRegistration" name="registrationExpiry">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="vehicleStatus">Status *</label>
+          <select id="vehicleStatus" name="status" required>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="maintenance">In Maintenance</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="vehicleNotes">Notes</label>
+          <textarea id="vehicleNotes" name="notes" rows="3" placeholder="Additional notes about your vehicle..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="vehicleImage">Vehicle Image</label>
+          <div class="image-upload">
+            <input type="file" id="vehicleImage" name="image" accept="image/*">
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span>Click or drag to upload image</span>
+            </div>
+            <img id="imagePreview" class="image-preview" style="display: none;">
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+      <button type="submit" form="vehicleForm" class="btn btn-primary" id="saveBtn">Save Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal modal-small">
+    <div class="modal-header">
+      <h2>Delete Vehicle</h2>
+      <button class="modal-close" id="closeDeleteModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="delete-warning">
+        <div class="warning-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <p>Are you sure you want to delete <strong id="deleteVehicleName"></strong>?</p>
+        <p class="warning-text">This action cannot be undone. All service history and records will be permanently removed.</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- Vehicle Details Modal -->
+<div class="modal-overlay" id="detailsModal">
+  <div class="modal modal-large">
+    <div class="modal-header">
+      <h2 id="detailsTitle">Vehicle Details</h2>
+      <button class="modal-close" id="closeDetailsModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body" id="detailsContent">
+      <!-- Populated by JavaScript -->
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="closeDetailsBtn">Close</button>
+      <button type="button" class="btn btn-primary" id="editFromDetailsBtn">Edit Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- Service History Modal -->
+<div class="modal-overlay" id="historyModal">
+  <div class="modal modal-large">
+    <div class="modal-header">
+      <h2 id="historyTitle">Service History</h2>
+      <button class="modal-close" id="closeHistoryModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="history-actions">
+        <button class="btn btn-primary btn-sm" id="addServiceBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Service Record
+        </button>
+      </div>
+      <div class="history-list" id="historyList">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="closeHistoryBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Service Record Modal -->
+<div class="modal-overlay" id="serviceModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add Service Record</h2>
+      <button class="modal-close" id="closeServiceModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <form id="serviceForm" class="modal-body">
+      <input type="hidden" id="serviceVehicleId">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="serviceType">Service Type *</label>
+          <select id="serviceType" name="serviceType" required>
+            <option value="">Select Service</option>
+            <option value="oil_change">Oil Change</option>
+            <option value="tire_rotation">Tire Rotation</option>
+            <option value="brake_service">Brake Service</option>
+            <option value="engine_repair">Engine Repair</option>
+            <option value="transmission">Transmission Service</option>
+            <option value="ac_service">AC Service</option>
+            <option value="battery">Battery Replacement</option>
+            <option value="inspection">Inspection</option>
+            <option value="wash">Car Wash</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="serviceDate">Service Date *</label>
+          <input type="date" id="serviceDate" name="serviceDate" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="serviceProvider">Service Provider</label>
+          <input type="text" id="serviceProvider" name="provider" placeholder="e.g., AutoCare Center">
+        </div>
+        <div class="form-group">
+          <label for="serviceCost">Cost ($) *</label>
+          <input type="number" id="serviceCost" name="cost" required min="0" step="0.01" placeholder="0.00">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="serviceMileage">Mileage at Service</label>
+          <input type="number" id="serviceMileage" name="mileage" min="0" placeholder="e.g., 45000">
+        </div>
+        <div class="form-group">
+          <label for="nextServiceDate">Next Service Due</label>
+          <input type="date" id="nextServiceDate" name="nextServiceDate">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="serviceNotes">Notes</label>
+          <textarea id="serviceNotes" name="notes" rows="3" placeholder="Additional details about the service..."></textarea>
+        </div>
+      </div>
+    </form>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="cancelServiceBtn">Cancel</button>
+      <button type="submit" form="serviceForm" class="btn btn-primary" id="saveServiceBtn">Save Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon"></div>
+  <span class="toast-message" id="toastMessage"></span>
+</div>
+
+<!-- Scripts -->
+<script src="/js/sidebar.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="/js/vehicle-owner/my-vehicle.js"></script>
+</body>
+</html>

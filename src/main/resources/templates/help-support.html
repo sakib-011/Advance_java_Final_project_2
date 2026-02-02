@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - Smart Vehicle Services</title>
+    <link rel="stylesheet" href="/css/help-support.css">
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <h1>💬 Help & Support</h1>
+        <p>We're here to help you 24/7</p>
+    </header>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search for help... (e.g., How to book a service?)">
+            <button class="search-btn" onclick="searchHelp()">🔍 Search</button>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-grid">
+            <div class="action-card" onclick="openChat()">
+                <div class="action-icon">💬</div>
+                <h3>Live Chat</h3>
+                <p>Chat with our support team</p>
+                <span class="status online">Online Now</span>
+            </div>
+            <div class="action-card" onclick="callSupport()">
+                <div class="action-icon">📞</div>
+                <h3>Call Us</h3>
+                <p>+1-800-VEHICLE</p>
+                <span class="status available">Available 24/7</span>
+            </div>
+            <div class="action-card" onclick="emailSupport()">
+                <div class="action-icon">📧</div>
+                <h3>Email Support</h3>
+                <p>support@smartvehicle.com</p>
+                <span class="status">Response in 2 hours</span>
+            </div>
+            <div class="action-card" onclick="showTicket()">
+                <div class="action-icon">🎫</div>
+                <h3>Submit Ticket</h3>
+                <p>Create a support ticket</p>
+                <span class="status">Track your issue</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Categories -->
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="showCategory('general')">General</button>
+            <button class="tab-btn" onclick="showCategory('booking')">Booking</button>
+            <button class="tab-btn" onclick="showCategory('payment')">Payment</button>
+            <button class="tab-btn" onclick="showCategory('account')">Account</button>
+            <button class="tab-btn" onclick="showCategory('service')">Service</button>
+        </div>
+
+        <!-- General FAQs -->
+        <div class="faq-content" id="general" style="display: block;">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is Smart Vehicle Services?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Smart Vehicle Services is a comprehensive platform that connects vehicle owners with all types of automotive service providers including service centers, mechanics, car dealers, parts suppliers, and roadside assistance. Everything you need for your vehicle in one place!</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I get started?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Getting started is easy:</p>
+                    <ol>
+                        <li>Download the app or visit our website</li>
+                        <li>Create an account with your email or phone number</li>
+                        <li>Add your vehicle details</li>
+                        <li>Start booking services!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is the platform available in my area?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We're expanding rapidly! Enter your location in the app to see available service providers in your area. We currently operate in major cities across the country and are adding new locations every month.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What types of services are available?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer a wide range of services including:</p>
+                    <ul>
+                        <li>Regular maintenance (oil change, tire rotation, etc.)</li>
+                        <li>Repairs and diagnostics</li>
+                        <li>Car washing and detailing</li>
+                        <li>Parts purchasing</li>
+                        <li>Emergency roadside assistance</li>
+                        <li>Vehicle sales (new and used)</li>
+                        <li>Tire and battery services</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking FAQs -->
+        <div class="faq-content" id="booking" style="display: none;">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I book a service?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Booking is simple:</p>
+                    <ol>
+                        <li>Select your vehicle from your garage</li>
+                        <li>Choose the service you need</li>
+                        <li>Browse available service providers</li>
+                        <li>Select date and time slot</li>
+                        <li>Confirm booking and make payment</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I reschedule or cancel my booking?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! You can reschedule or cancel bookings:</p>
+                    <ul>
+                        <li>Free cancellation up to 24 hours before appointment</li>
+                        <li>Rescheduling allowed up to 12 hours before</li>
+                        <li>Cancellation fees may apply for late cancellations</li>
+                        <li>Go to "My Bookings" to manage appointments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I track my service?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Real-time tracking is available:</p>
+                    <ul>
+                        <li>View service status in the app</li>
+                        <li>Receive notifications at each stage</li>
+                        <li>See digital inspection reports</li>
+                        <li>Chat with service provider</li>
+                        <li>Get completion notification</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What if I'm not satisfied with the service?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Your satisfaction is our priority:</p>
+                    <ul>
+                        <li>Contact the service provider directly first</li>
+                        <li>If unresolved, contact our support team</li>
+                        <li>We'll mediate and find a solution</li>
+                        <li>Refunds or re-service may be available</li>
+                        <li>Leave a review to help other users</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment FAQs -->
+        <div class="faq-content" id="payment" style="display: none;">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What payment methods are accepted?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We accept multiple payment methods:</p>
+                    <ul>
+                        <li>Credit/Debit Cards (Visa, Mastercard, Amex)</li>
+                        <li>UPI (Google Pay, PhonePe, Paytm)</li>
+                        <li>Digital Wallet (in-app wallet)</li>
+                        <li>Net Banking</li>
+                        <li>EMI options for large repairs</li>
+                        <li>Corporate billing for fleet accounts</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is my payment information secure?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! We use industry-standard security:</p>
+                    <ul>
+                        <li>PCI DSS compliant payment gateway</li>
+                        <li>256-bit SSL encryption</li>
+                        <li>No card details stored on our servers</li>
+                        <li>Tokenized payment processing</li>
+                        <li>Two-factor authentication available</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do refunds work?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Refund policy:</p>
+                    <ul>
+                        <li>Cancellations: Refund within 5-7 business days</li>
+                        <li>Service issues: Case-by-case evaluation</li>
+                        <li>Wallet refunds: Instant to digital wallet</li>
+                        <li>Bank refunds: 5-7 business days</li>
+                        <li>Platform commission is non-refundable</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How does the digital wallet work?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Digital wallet features:</p>
+                    <ul>
+                        <li>Add money using any payment method</li>
+                        <li>Use for quick checkout</li>
+                        <li>Get cashback and rewards</li>
+                        <li>Transfer between family accounts</li>
+                        <li>View transaction history</li>
+                        <li>No expiry on wallet balance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account FAQs -->
+        <div class="faq-content" id="account" style="display: none;">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I update my profile information?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>To update your profile:</p>
+                    <ol>
+                        <li>Go to Settings → Profile</li>
+                        <li>Edit your information</li>
+                        <li>Save changes</li>
+                        <li>Verify email/phone if changed</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I add multiple vehicles?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! You can add unlimited vehicles:</p>
+                    <ul>
+                        <li>Go to "My Garage" → "Add Vehicle"</li>
+                        <li>Enter vehicle details and documents</li>
+                        <li>Track each vehicle's service history separately</li>
+                        <li>Set reminders for each vehicle</li>
+                        <li>Manage family/fleet vehicles</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I reset my password?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Password reset steps:</p>
+                    <ol>
+                        <li>Click "Forgot Password" on login page</li>
+                        <li>Enter your registered email/phone</li>
+                        <li>Receive OTP/reset link</li>
+                        <li>Create new password</li>
+                        <li>Login with new password</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I delete my account?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>To delete your account:</p>
+                    <ul>
+                        <li>Go to Settings → Account → Delete Account</li>
+                        <li>Complete any pending bookings first</li>
+                        <li>Withdraw wallet balance</li>
+                        <li>Confirm deletion</li>
+                        <li>Data will be deleted within 30 days</li>
+                    </ul>
+                    <p><strong>Note:</strong> This action is permanent and cannot be undone.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Provider FAQs -->
+        <div class="faq-content" id="service" style="display: none;">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I become a service provider?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Join as a service provider:</p>
+                    <ol>
+                        <li>Visit our "Partner with Us" page</li>
+                        <li>Choose your provider type</li>
+                        <li>Submit required documents</li>
+                        <li>Complete verification process</li>
+                        <li>Set up your profile</li>
+                        <li>Start receiving bookings!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What are the commission rates?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Commission structure:</p>
+                    <ul>
+                        <li>Service Centers: 8-15% per transaction</li>
+                        <li>Individual Mechanics: 10-12% per job</li>
+                        <li>Parts Suppliers: 5-8% per sale</li>
+                        <li>Roadside Assistance: 12-15% per service</li>
+                        <li>Car Dealers: 2-5% of vehicle price</li>
+                    </ul>
+                    <p>Rates vary based on volume and ratings.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I receive payments?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Payment process:</p>
+                    <ul>
+                        <li>Payments settled within 3-5 business days</li>
+                        <li>Direct bank transfer to registered account</li>
+                        <li>View earnings in dashboard</li>
+                        <li>Download tax invoices</li>
+                        <li>Track pending and completed payments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How can I improve my ratings?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Tips for better ratings:</p>
+                    <ul>
+                        <li>Respond quickly to booking requests</li>
+                        <li>Provide accurate estimates</li>
+                        <li>Complete services on time</li>
+                        <li>Maintain professional communication</li>
+                        <li>Use quality parts and materials</li>
+                        <li>Follow up with customers</li>
+                        <li>Address complaints promptly</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Support Form -->
+    <section class="contact-section">
+        <h2>Still Need Help?</h2>
+        <p>Can't find what you're looking for? Send us a message and we'll get back to you within 2 hours.</p>
+
+        <form class="contact-form" onsubmit="submitContact(event)">
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="">Select a category</option>
+                    <option value="booking">Booking Issue</option>
+                    <option value="payment">Payment Problem</option>
+                    <option value="account">Account Help</option>
+                    <option value="service">Service Quality</option>
+                    <option value="technical">Technical Issue</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea id="message" rows="5" placeholder="Describe your issue in detail..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">📨 Send Message</button>
+        </form>
+    </section>
+
+    <!-- Help Resources -->
+    <section class="resources-section">
+        <h2>Helpful Resources</h2>
+        <div class="resources-grid">
+            <a href="#" class="resource-card">
+                <div class="resource-icon">📚</div>
+                <h3>User Guide</h3>
+                <p>Complete guide to using the platform</p>
+            </a>
+            <a href="#" class="resource-card">
+                <div class="resource-icon">🎥</div>
+                <h3>Video Tutorials</h3>
+                <p>Step-by-step video guides</p>
+            </a>
+            <a href="#" class="resource-card">
+                <div class="resource-icon">📝</div>
+                <h3>Blog</h3>
+                <p>Tips and vehicle maintenance advice</p>
+            </a>
+            <a href="#" class="resource-card">
+                <div class="resource-icon">👥</div>
+                <h3>Community</h3>
+                <p>Join our user community forum</p>
+            </a>
+        </div>
+    </section>
+</div>
+
+<script src="/js/help-support.js"></script>
+</body>
+</html>

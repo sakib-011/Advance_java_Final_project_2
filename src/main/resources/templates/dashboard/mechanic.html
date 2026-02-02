@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanic Dashboard - Smart Vehicle Services</title>
+    <link rel="stylesheet" href="/css/dashboard/mechanic.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Mobile Menu Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-tools"></i>
+            </div>
+            <span class="logo-text">AutoHub</span>
+        </div>
+        <button class="sidebar-close" id="closeSidebar">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul class="nav-list">
+            <li class="nav-item active">
+                <a href="#dashboard" class="nav-link">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#my-jobs" class="nav-link">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>My Jobs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#assigned-tasks" class="nav-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assigned Tasks</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#job-history" class="nav-link">
+                    <i class="fas fa-history"></i>
+                    <span>Job History</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#schedule" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>My Schedule</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#parts-request" class="nav-link">
+                    <i class="fas fa-box-open"></i>
+                    <span>Parts Requests</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#earnings" class="nav-link">
+                    <i class="fas fa-wallet"></i>
+                    <span>Earnings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#performance" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Performance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#customers" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="nav-divider"></div>
+
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="#profile" class="nav-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#settings" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#help" class="nav-link">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-profile">
+            <div class="user-avatar">
+                <img src="https://ui-avatars.com/api/?name=John+Mechanic&background=4F46E5&color=fff" alt="Profile">
+            </div>
+            <div class="user-info">
+                <span class="user-name">John Mechanic</span>
+                <span class="user-role">Senior Mechanic</span>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <button class="logout-btn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="page-title">
+                <h1>Dashboard</h1>
+                <p>Welcome back, John! Here's your work overview.</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn availability-btn" id="availabilityBtn">
+                <i class="fas fa-toggle-on"></i>
+                <span class="status-text">Available</span>
+            </button>
+            <button class="icon-btn notification-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">4</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="activeJobs">5</span>
+                    <span class="stat-label">Active Jobs</span>
+                </div>
+                <div class="stat-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>2 new</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-double"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="completedToday">3</span>
+                    <span class="stat-label">Completed Today</span>
+                </div>
+                <div class="stat-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>100%</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="todayEarnings">$340</span>
+                    <span class="stat-label">Today's Earnings</span>
+                </div>
+                <div class="stat-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>$120</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="rating">4.9</span>
+                    <span class="stat-label">Customer Rating</span>
+                </div>
+                <div class="stat-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>0.1</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Grid -->
+        <div class="dashboard-grid">
+            <!-- Current Job in Progress -->
+            <section class="card current-job-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-wrench"></i> Current Job in Progress</h2>
+                    <span class="timer" id="currentTimer">
+                            <i class="fas fa-clock"></i>
+                            <span>01:24:35</span>
+                        </span>
+                </div>
+                <div class="current-job-content" id="currentJobContent">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Assigned Jobs Queue -->
+            <section class="card jobs-queue-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-list-ol"></i> Assigned Jobs Queue</h2>
+                    <span class="queue-count">
+                            <span id="queueCount">4</span> pending
+                        </span>
+                </div>
+                <div class="jobs-queue-list" id="jobsQueueList">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Today's Schedule -->
+            <section class="card schedule-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-calendar-day"></i> Today's Schedule</h2>
+                    <a href="#schedule" class="view-all">View Full</a>
+                </div>
+                <div class="schedule-timeline" id="scheduleTimeline">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Performance Overview -->
+            <section class="card performance-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-line"></i> Performance Overview</h2>
+                    <div class="header-meta">
+                        <select class="period-select">
+                            <option>This Week</option>
+                            <option>This Month</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="performance-content">
+                    <div class="chart-wrapper">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                    <div class="performance-stats" id="performanceStats">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parts Requests -->
+            <section class="card parts-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-box-open"></i> Parts Requests</h2>
+                    <button class="btn btn-primary btn-sm" onclick="requestParts()">
+                        <i class="fas fa-plus"></i>
+                        New Request
+                    </button>
+                </div>
+                <div class="parts-list" id="partsList">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Earnings Summary -->
+            <section class="card earnings-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-wallet"></i> Earnings Summary</h2>
+                    <div class="header-meta">
+                        <span class="total-label">This Month:</span>
+                        <span class="total-amount" id="monthlyEarnings">$4,850</span>
+                    </div>
+                </div>
+                <div class="earnings-breakdown" id="earningsBreakdown">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Recent Reviews -->
+            <section class="card reviews-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-comment-dots"></i> Recent Customer Reviews</h2>
+                    <a href="#reviews" class="view-all">View All</a>
+                </div>
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Job History -->
+            <section class="card history-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> Recent Job History</h2>
+                    <a href="#job-history" class="view-all">View All</a>
+                </div>
+                <div class="history-table-wrapper">
+                    <table class="history-table">
+                        <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Job ID</th>
+                            <th>Vehicle</th>
+                            <th>Service</th>
+                            <th>Duration</th>
+                            <th>Earnings</th>
+                            <th>Rating</th>
+                        </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                        <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="card quick-actions-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                </div>
+                <div class="quick-actions-grid">
+                    <button class="quick-action" onclick="startBreak()">
+                        <div class="action-icon blue">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <span>Take Break</span>
+                    </button>
+                    <button class="quick-action" onclick="requestParts()">
+                        <div class="action-icon green">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <span>Request Parts</span>
+                    </button>
+                    <button class="quick-action" onclick="reportIssue()">
+                        <div class="action-icon orange">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <span>Report Issue</span>
+                    </button>
+                    <button class="quick-action" onclick="viewEarnings()">
+                        <div class="action-icon purple">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <span>View Earnings</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Skills & Certifications -->
+            <section class="card skills-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-certificate"></i> Skills & Certifications</h2>
+                    <button class="btn btn-secondary btn-sm" onclick="addSkill()">
+                        <i class="fas fa-plus"></i>
+                        Add
+                    </button>
+                </div>
+                <div class="skills-grid" id="skillsGrid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- Link to JavaScript file -->
+<script src="/js/dashboard/mechanic.js"></script>
+</body>
+</html>

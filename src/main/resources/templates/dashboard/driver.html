@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard - Smart Vehicle Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/dashboard/driver.css">
+</head>
+<body>
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <span class="logo-icon"><i class="fas fa-car"></i></span>
+            <span class="logo-text">AutoServe</span>
+        </div>
+        <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+            <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon"><i class="fas fa-car-side"></i></span>
+            <span class="nav-text">My Vehicles</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon"><i class="fas fa-tools"></i></span>
+            <span class="nav-text">Services</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+            <span class="nav-text">Appointments</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon"><i class="fas fa-bell"></i></span>
+            <span class="nav-text">Reminders</span>
+            <span class="badge">5</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon"><i class="fas fa-history"></i></span>
+            <span class="nav-text">History</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
+            <span class="nav-text">Payments</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon"><i class="fas fa-cog"></i></span>
+            <span class="nav-text">Settings</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}" class="nav-item">
+            <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>
+            <span class="nav-text">Logout</span>
+        </a>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-wrapper">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="navbar-title">
+                <h1>Driver Dashboard</h1>
+                <p>Welcome back! Here's your vehicle overview</p>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+            </div>
+
+            <div class="navbar-actions">
+                <button class="nav-action-btn notification-btn">
+                    <span class="icon"><i class="fas fa-bell"></i></span>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile-dropdown">
+                    <button class="profile-btn" id="profileBtn">
+                        <div class="profile-avatar">JD</div>
+                        <div class="profile-info">
+                            <div class="profile-name">John Driver</div>
+                            <div class="profile-role">Professional Driver</div>
+                        </div>
+                        <span class="dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                    </button>
+
+                    <div class="dropdown-menu" id="profileDropdown">
+                        <a href="#" class="dropdown-item">
+                            <span><i class="fas fa-user"></i></span> My Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <span><i class="fas fa-cog"></i></span> Settings
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <span><i class="fas fa-headset"></i></span> Support
+                        </a>
+                        <hr class="dropdown-divider">
+                        <a href="#" class="dropdown-item">
+                            <span><i class="fas fa-sign-out-alt"></i></span> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="content">
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <div class="stat-card-header">
+                    <div class="stat-icon"><i class="fas fa-car"></i></div>
+                </div>
+                <h3>4</h3>
+                <p>Total Vehicles</p>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-card-header">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                </div>
+                <h3>3</h3>
+                <p>Good Condition</p>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-card-header">
+                    <div class="stat-icon"><i class="fas fa-wrench"></i></div>
+                </div>
+                <h3>5</h3>
+                <p>Pending Services</p>
+            </div>
+
+            <div class="stat-card red">
+                <div class="stat-card-header">
+                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                </div>
+                <h3>2</h3>
+                <p>Urgent Alerts</p>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="main-content">
+            <!-- Assigned Vehicles -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Assigned Vehicles</h2>
+                    <button class="view-all-btn">View All</button>
+                </div>
+
+                <div class="vehicle-item" onclick="showVehicleDetails('BMW 5 Series')">
+                    <div class="vehicle-image"><i class="fas fa-car-side"></i></div>
+                    <div class="vehicle-info">
+                        <h3>BMW 5 Series</h3>
+                        <p>DL-01-AB-1234 • 45,230 km</p>
+                        <span class="vehicle-status good">Good Condition</span>
+                    </div>
+                </div>
+
+                <div class="vehicle-item" onclick="showVehicleDetails('Toyota Camry')">
+                    <div class="vehicle-image"><i class="fas fa-car"></i></div>
+                    <div class="vehicle-info">
+                        <h3>Toyota Camry</h3>
+                        <p>DL-02-CD-5678 • 67,890 km</p>
+                        <span class="vehicle-status maintenance">Service Due</span>
+                    </div>
+                </div>
+
+                <div class="vehicle-item" onclick="showVehicleDetails('Mercedes C-Class')">
+                    <div class="vehicle-image"><i class="fas fa-car-alt"></i></div>
+                    <div class="vehicle-info">
+                        <h3>Mercedes C-Class</h3>
+                        <p>DL-03-EF-9012 • 32,450 km</p>
+                        <span class="vehicle-status good">Good Condition</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Reminders -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Service Reminders</h2>
+                    <button class="view-all-btn">View All</button>
+                </div>
+
+                <div class="reminder-item">
+                    <div class="reminder-left">
+                        <div class="reminder-icon urgent"><i class="fas fa-circle"></i></div>
+                        <div class="reminder-info">
+                            <h4>Oil Change - BMW 5 Series</h4>
+                            <p>Overdue by 500 km</p>
+                        </div>
+                    </div>
+                    <span class="reminder-badge urgent">Urgent</span>
+                </div>
+
+                <div class="reminder-item">
+                    <div class="reminder-left">
+                        <div class="reminder-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="reminder-info">
+                            <h4>Tire Rotation - Toyota Camry</h4>
+                            <p>Due in 3 days</p>
+                        </div>
+                    </div>
+                    <span class="reminder-badge due-soon">Due Soon</span>
+                </div>
+
+                <div class="reminder-item">
+                    <div class="reminder-left">
+                        <div class="reminder-icon info"><i class="fas fa-info-circle"></i></div>
+                        <div class="reminder-info">
+                            <h4>AC Service - Mercedes C-Class</h4>
+                            <p>Scheduled for Jan 30</p>
+                        </div>
+                    </div>
+                    <span class="reminder-badge scheduled">Scheduled</span>
+                </div>
+
+                <div class="reminder-item">
+                    <div class="reminder-left">
+                        <div class="reminder-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="reminder-info">
+                            <h4>Brake Inspection - BMW 5 Series</h4>
+                            <p>Due in 1 week</p>
+                        </div>
+                    </div>
+                    <span class="reminder-badge due-soon">Due Soon</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Service History -->
+        <div class="card full-width-card">
+            <div class="card-header">
+                <h2>Recent Service History</h2>
+                <button class="view-all-btn">View All</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="history-table">
+                    <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Service Type</th>
+                        <th>Date</th>
+                        <th>Service Center</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>BMW 5 Series</td>
+                        <td>Regular Maintenance</td>
+                        <td>Jan 15, 2026</td>
+                        <td>BMW Service Center</td>
+                        <td>₹8,500</td>
+                        <td><span class="service-badge completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Toyota Camry</td>
+                        <td>Tire Replacement</td>
+                        <td>Jan 10, 2026</td>
+                        <td>Toyota Auto Care</td>
+                        <td>₹12,000</td>
+                        <td><span class="service-badge completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mercedes C-Class</td>
+                        <td>Oil Change</td>
+                        <td>Jan 5, 2026</td>
+                        <td>Mercedes Workshop</td>
+                        <td>₹4,500</td>
+                        <td><span class="service-badge completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>BMW 5 Series</td>
+                        <td>Brake Service</td>
+                        <td>Dec 28, 2025</td>
+                        <td>BMW Service Center</td>
+                        <td>₹6,800</td>
+                        <td><span class="service-badge completed">Completed</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="bookService()"><i class="fas fa-plus-circle"></i> Book New Service</button>
+                <button class="btn btn-secondary" onclick="viewReports()"><i class="fas fa-file-alt"></i> View Full Reports</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vehicle Details Modal -->
+<div id="vehicleModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></span>
+        <h2 id="modalTitle">Vehicle Details</h2>
+        <div id="modalBody">
+            <div class="detail-row">
+                <span class="detail-label"><i class="fas fa-id-card"></i> Registration No:</span>
+                <span class="detail-value" id="regNo">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label"><i class="fas fa-car"></i> Model:</span>
+                <span class="detail-value" id="model">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label"><i class="fas fa-tachometer-alt"></i> Total Mileage:</span>
+                <span class="detail-value" id="mileage">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label"><i class="fas fa-wrench"></i> Last Service:</span>
+                <span class="detail-value" id="lastService">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label"><i class="fas fa-calendar-check"></i> Next Service Due:</span>
+                <span class="detail-value" id="nextService">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label"><i class="fas fa-shield-alt"></i> Insurance Valid Till:</span>
+                <span class="detail-value" id="insurance">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label"><i class="fas fa-info-circle"></i> Vehicle Status:</span>
+                <span class="detail-value" id="status">-</span>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="bookServiceForVehicle()"><i class="fas fa-calendar-plus"></i> Book Service</button>
+            <button class="btn btn-secondary" onclick="viewVehicleHistory()"><i class="fas fa-history"></i> View History</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/dashboard/driver.js"></script>
+</body>
+</html>

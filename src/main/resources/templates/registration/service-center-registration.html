@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Service Center | Smart Vehicle Services</title>
+    <link rel="stylesheet" href="/css/registration/service-center-registration.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Background Effects -->
+<div class="bg-wrapper">
+    <div class="mesh-gradient"></div>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="registration-container">
+    <!-- Header -->
+    <header class="reg-header">
+        <div class="logo">
+            <i class="fas fa-car-side"></i>
+            <span class="logo-text">SMART VEHICLE</span>
+        </div>
+        <a href="/login" class="back-to-login">
+            <i class="fas fa-arrow-left"></i>
+            Back to Login
+        </a>
+    </header>
+
+    <!-- Registration Card -->
+    <div class="reg-card">
+        <!-- Progress Indicator -->
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Business Info</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Services</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Documents</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Payment Details</div>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-circle">5</div>
+                    <div class="step-label">Verification</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <form id="registrationForm" class="multi-step-form" th:action="@{/registration/service-center}" method="post" th:object="${serviceCenterDto}"  enctype="multipart/form-data">
+
+                <!-- Step 1: Business Information -->
+                <div class="form-step active" data-step="1">
+                    <div class="step-header">
+                        <h2 class="step-title">Business Information</h2>
+                        <p class="step-subtitle">Tell us about your service center</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Business Name *</label>
+                            <div class="input-container">
+                                <i class="fas fa-building input-icon"></i>
+                                <input type="text" class="form-input" id="businessName" placeholder="Enter your business name" th:field="*{businessName}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Owner/Manager Name *</label>
+                            <div class="input-container">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" class="form-input" id="ownerName" placeholder="Full name" th:field="*{ownerName}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Business Type *</label>
+                            <div class="input-container">
+                                <i class="fas fa-briefcase input-icon"></i>
+                                <select class="form-input" id="businessType" th:field="*{businessType}" required>
+                                    <option value="">Select type</option>
+                                    <option value="garage">Garage/Workshop</option>
+                                    <option value="authorized">Authorized Service Center</option>
+                                    <option value="independent">Independent Mechanic</option>
+                                    <option value="chain">Service Chain</option>
+                                    <option value="dealer">Car Dealership</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <div class="input-container">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" class="form-input" id="email" placeholder="business@example.com" th:field="*{email}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <div class="input-container">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" class="form-input" id="phone" placeholder="+880 1XXX-XXXXXX" th:field="*{phoneNumber}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Full Address *</label>
+                            <div class="input-container">
+                                <i class="fas fa-map-marker-alt input-icon"></i>
+                                <input type="text" class="form-input" id="address" placeholder="Street address" th:field="*{fullAddress}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">City *</label>
+                            <div class="input-container">
+                                <i class="fas fa-city input-icon"></i>
+                                <input type="text" class="form-input" id="city" placeholder="City" th:field="*{city}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">State/Division *</label>
+                            <div class="input-container">
+                                <i class="fas fa-map input-icon"></i>
+                                <input type="text" class="form-input" id="state" placeholder="State" th:field="*{state}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">ZIP/Postal Code *</label>
+                            <div class="input-container">
+                                <i class="fas fa-location-dot input-icon"></i>
+                                <input type="text" class="form-input" id="zipCode" placeholder="ZIP code" th:field="*{zipCode}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Years in Business *</label>
+                            <div class="input-container">
+                                <i class="fas fa-calendar-alt input-icon"></i>
+                                <input type="number" class="form-input" id="yearsInBusiness" placeholder="Years" th:field="*{yearOfBusiness}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Number of Employees</label>
+                            <div class="input-container">
+                                <i class="fas fa-users input-icon"></i>
+                                <input type="number" class="form-input" id="numEmployees" th:field="*{numberOfEmployees}" placeholder="Number of staff">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Password *</label>
+                            <div class="input-container">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" class="form-input" id="password" placeholder="Min. 8 characters" th:field="*{password}" required>
+                                <button type="button" class="toggle-pass" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password *</label>
+                            <div class="input-container">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" class="form-input" id="confirmPassword" th:field="*{confirmPassword}" placeholder="Repeat password" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Services & Availability -->
+                <div class="form-step" data-step="2">
+                    <div class="step-header">
+                        <h2 class="step-title">Services & Availability</h2>
+                        <p class="step-subtitle">What services do you offer?</p>
+                    </div>
+
+                    <div class="services-section">
+                        <label class="form-label">Services Offered *</label>
+                        <div class="services-grid">
+                            <label class="service-card">
+                                <input type="checkbox"  th:field="*{servicesOffered}" value="general-repair">
+                                <div class="service-content">
+                                    <i class="fas fa-wrench service-icon"></i>
+                                    <span>General Repair</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="oil-change">
+                                <div class="service-content">
+                                    <i class="fas fa-oil-can service-icon"></i>
+                                    <span>Oil Change</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="brake-service">
+                                <div class="service-content">
+                                    <i class="fas fa-circle-stop service-icon"></i>
+                                    <span>Brake Service</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="tire-service">
+                                <div class="service-content">
+                                    <i class="fas fa-compact-disc service-icon"></i>
+                                    <span>Tire Service</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="engine-diagnostic">
+                                <div class="service-content">
+                                    <i class="fas fa-search service-icon"></i>
+                                    <span>Engine Diagnostic</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="ac-service">
+                                <div class="service-content">
+                                    <i class="fas fa-snowflake service-icon"></i>
+                                    <span>AC Service</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="battery-service">
+                                <div class="service-content">
+                                    <i class="fas fa-car-battery service-icon"></i>
+                                    <span>Battery Service</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="car-wash">
+                                <div class="service-content">
+                                    <i class="fas fa-droplet service-icon"></i>
+                                    <span>Car Wash</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="denting-painting">
+                                <div class="service-content">
+                                    <i class="fas fa-paint-roller service-icon"></i>
+                                    <span>Denting & Painting</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="electrical">
+                                <div class="service-content">
+                                    <i class="fas fa-bolt service-icon"></i>
+                                    <span>Electrical Work</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="detailing">
+                                <div class="service-content">
+                                    <i class="fas fa-sparkles service-icon"></i>
+                                    <span>Car Detailing</span>
+                                </div>
+                            </label>
+
+                            <label class="service-card">
+                                <input type="checkbox" name="services" th:field="*{servicesOffered}" value="roadside">
+                                <div class="service-content">
+                                    <i class="fas fa-truck-medical service-icon"></i>
+                                    <span>Roadside Assistance</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-grid" style="margin-top: 2rem;">
+                        <div class="form-group full-width">
+                            <label class="form-label">Working Days *</label>
+                            <div class="days-grid">
+                                <label class="day-checkbox">
+                                    <input type="checkbox" name="workingDays" th:field="*{workingDays}" value="monday" checked>
+                                    <span>Mon</span>
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" name="workingDays" th:field="*{workingDays}" value="tuesday" checked>
+                                    <span>Tue</span>
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" name="workingDays" th:field="*{workingDays}" value="wednesday" checked>
+                                    <span>Wed</span>
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" name="workingDays" th:field="*{workingDays}" value="thursday" checked>
+                                    <span>Thu</span>
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" name="workingDays" th:field="*{workingDays}" value="friday" checked>
+                                    <span>Fri</span>
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" name="workingDays" th:field="*{workingDays}" value="saturday" checked>
+                                    <span>Sat</span>
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" name="workingDays" th:field="*{workingDays}" value="sunday">
+                                    <span>Sun</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Opening Time *</label>
+                            <div class="input-container">
+                                <i class="fas fa-clock input-icon"></i>
+                                <input type="time" class="form-input" id="openingTime" th:field="*{openingTime}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Closing Time *</label>
+                            <div class="input-container">
+                                <i class="fas fa-clock input-icon"></i>
+                                <input type="time" class="form-input" id="closingTime" th:field="*{closingTime}" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Documents -->
+                <div class="form-step" data-step="3">
+                    <div class="step-header">
+                        <h2 class="step-title">Business Documents</h2>
+                        <p class="step-subtitle">Upload required verification documents</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Business License Number *</label>
+                            <div class="input-container">
+                                <i class="fas fa-file-alt input-icon"></i>
+                                <input type="text" class="form-input" id="licenseNumber" th:field="*{businessLicenseNumber}" placeholder="License number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">GST/Tax Number</label>
+                            <div class="input-container">
+                                <i class="fas fa-file-invoice input-icon"></i>
+                                <input type="text" class="form-input" id="gstNumber" th:field="*{taxNumber}" placeholder="GST number">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Business License Document *</label>
+                            <div class="upload-area" id="licenseUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <span>PDF, JPG or PNG (Max 5MB)</span>
+                                <input type="file" id="licenseFile" accept=".pdf,.jpg,.jpeg,.png" th:field="*{businessLicenseDocument}" hidden>
+                            </div>
+                            <div class="file-preview" id="licensePreview"></div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">GST Certificate (if applicable)</label>
+                            <div class="upload-area" id="gstUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <span>PDF, JPG or PNG (Max 5MB)</span>
+                                <input type="file" id="gstFile" accept=".pdf,.jpg,.jpeg,.png" th:field="*{gstCertificate}" hidden>
+                            </div>
+                            <div class="file-preview" id="gstPreview"></div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Shop/Workshop Photos *</label>
+                            <div class="upload-area" id="shopPhotoUpload">
+                                <i class="fas fa-camera"></i>
+                                <p>Upload photos of your shop</p>
+                                <span>JPG or PNG (Max 5MB, up to 5 photos)</span>
+                                <input type="file" id="shopPhotos" accept=".jpg,.jpeg,.png" th:field="*{shopPhoto}" multiple hidden>
+                            </div>
+                            <div class="file-preview" id="shopPhotoPreview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Payment Details -->
+                <div class="form-step" data-step="4">
+                    <div class="step-header">
+                        <h2 class="step-title">Payment Information</h2>
+                        <p class="step-subtitle">For receiving payments from customers</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Bank Account Holder Name *</label>
+                            <div class="input-container">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" class="form-input" id="accountHolderName" th:field="*{bankAccountHolderName}" placeholder="Account holder name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Bank Name *</label>
+                            <div class="input-container">
+                                <i class="fas fa-university input-icon"></i>
+                                <input type="text" class="form-input" id="bankName" th:field="*{bankName}" placeholder="Bank name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Branch Name</label>
+                            <div class="input-container">
+                                <i class="fas fa-code-branch input-icon"></i>
+                                <input type="text" class="form-input" id="branchName" th:field="*{branchName}" placeholder="Branch name">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Account Number *</label>
+                            <div class="input-container">
+                                <i class="fas fa-hashtag input-icon"></i>
+                                <input type="text" class="form-input" id="accountNumber" th:field="*{accountNumber}" placeholder="Account number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">IFSC/Routing Code *</label>
+                            <div class="input-container">
+                                <i class="fas fa-code input-icon"></i>
+                                <input type="text" class="form-input" id="ifscCode" th:field="*{ifscNumber}" placeholder="IFSC/Routing code" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <div class="divider">
+                                <span>OR</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Mobile Wallet</label>
+                            <div class="input-container">
+                                <i class="fas fa-mobile-alt input-icon"></i>
+                                <input type="text" class="form-input" id="upiId" placeholder="Mobile number" th:field="*{mobileBankingNumber}">
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <p>This information will be used to transfer customer payments to your account. All transactions are secure and encrypted.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Verification -->
+                <div class="form-step" data-step="5">
+                    <div class="step-header">
+                        <h2 class="step-title">Review & Submit</h2>
+                        <p class="step-subtitle">Please review your information before submitting</p>
+                    </div>
+
+                    <div class="verification-section">
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <i class="fas fa-building"></i>
+                                <h3>Business Information</h3>
+                            </div>
+                            <div class="info-content">
+                                <p><strong>Business Name:</strong> <span id="reviewBusinessName">-</span></p>
+                                <p><strong>Owner:</strong> <span id="reviewOwnerName">-</span></p>
+                                <p><strong>Email:</strong> <span id="reviewEmail">-</span></p>
+                                <p><strong>Phone:</strong> <span id="reviewPhone">-</span></p>
+                                <p><strong>Address:</strong> <span id="reviewAddress">-</span></p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <i class="fas fa-tools"></i>
+                                <h3>Services & Availability</h3>
+                            </div>
+                            <div class="info-content">
+                                <p><strong>Services:</strong> <span id="reviewServices">-</span></p>
+                                <p><strong>Working Days:</strong> <span id="reviewWorkingDays">-</span></p>
+                                <p><strong>Working Hours:</strong> <span id="reviewWorkingHours">-</span></p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <i class="fas fa-file-alt"></i>
+                                <h3>Documents</h3>
+                            </div>
+                            <div class="info-content">
+                                <p><strong>License Number:</strong> <span id="reviewLicenseNumber">-</span></p>
+                                <p><strong>GST Number:</strong> <span id="reviewGstNumber">-</span></p>
+                                <p><strong>Documents Uploaded:</strong> <span id="reviewDocuments">-</span></p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <i class="fas fa-credit-card"></i>
+                                <h3>Payment Details</h3>
+                            </div>
+                            <div class="info-content">
+                                <p><strong>Bank Name:</strong> <span id="reviewBankName">-</span></p>
+                                <p><strong>Account Number:</strong> <span id="reviewAccountNumber">-</span></p>
+                                <p><strong>IFSC Code:</strong> <span id="reviewIfscCode">-</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms-section">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" id="agreeTerms" required>
+                            <span class="checkbox-mark"></span>
+                            <span class="checkbox-label">
+                                I agree to the <a href="/terms" class="link" target="_blank">Terms & Conditions</a> and <a href="/privacy" target="_blank" class="link">Privacy Policy</a>
+                            </span>
+                        </label>
+
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" id="agreeCommission" required>
+                            <span class="checkbox-mark"></span>
+                            <span class="checkbox-label">
+                                I understand and accept the platform commission structure
+                            </span>
+                        </label>
+
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" id="agreeUpdates">
+                            <span class="checkbox-mark"></span>
+                            <span class="checkbox-label">
+                                Send me promotional offers and booking notifications
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="success-message" id="successMessage" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Registration Successful!</h3>
+                        <p>Your application has been submitted for review. We'll contact you within 24-48 hours.</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn"  onclick="prevStep()" style="display: none;">
+                        <i class="fas fa-arrow-left"></i>
+                        Previous
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                        Next
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                        <i class="fas fa-check"></i>
+                        Complete Registration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="reg-footer">
+        <p>&copy; 2026 Smart Vehicle Services. All rights reserved.</p>
+    </footer>
+</div>
+
+<script src="/js/registration/service-center-registration.js" defer></script>
+</body>
+</html>
